@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>بازی استراتژیک جنگ جهانی 2026</title>
+    <style>
+        body { font-family: Tahoma, sans-serif; background: #f4f4f9; padding: 20px; }
+        .card { background: #fff; padding: 20px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .btn { background: #007bff; color: white; padding: 10px; border: none; cursor: pointer; border-radius: 5px; }
+        input, textarea, select { width: 100%; padding: 10px; margin: 5px 0; border: 1px solid #ccc; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>پنل فرماندهی کشور</h1>
+    
+    <div class="card">
+        <h2>دارایی فعلی کشور</h2>
+        <p>جنگنده‌های موجود: <span id="fighter-count">10</span></p>
+    </div>
+
+    <div class="card">
+        <h2>ارسال بیانیه</h2>
+        <input type="text" placeholder="عنوان بیانیه">
+        <textarea placeholder="متن بیانیه"></textarea>
+        <input type="file" accept="image/*">
+        <button class="btn">ارسال برای تأیید مالک</button>
+    </div>
+
+    <div class="card">
+        <h2>عملیات جنگی</h2>
+        <input type="number" id="war-count" placeholder="تعداد جنگنده برای حمله">
+        <button class="btn" onclick="startWar()">شروع حمله</button>
+        <p id="msg"></p>
+    </div>
+
+    <script>
+        function startWar() {
+            let fighters = parseInt(document.getElementById('fighter-count').innerText);
+            let attack = parseInt(document.getElementById('war-count').value);
+            if (attack > fighters) {
+                alert('اخطار: جنگنده کافی ندارید!');
+            } else {
+                fighters -= attack;
+                document.getElementById('fighter-count').innerText = fighters;
+                alert('حمله با موفقیت ثبت شد و از موجودی کسر گردید.');
+            }
+        }
+    </script>
+</body>
+</html>
